@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MENOR SENSI V4 - LOGIN</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(180deg, #7cecf4 0%, #2b61ca 100%);
+            --button-green: #67c05b;
+            --text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .panel {
+            background: var(--bg-gradient);
+            width: 350px;
+            padding: 30px 20px;
+            border-radius: 40px;
+            border: 4px solid #000;
+            box-shadow: 0 0 20px rgba(124, 236, 244, 0.4);
+            text-align: center;
+            color: white;
+        }
+
+        .screen { display: none; }
+        .active { display: block; }
+
+        h1 { font-size: 26px; margin-bottom: 25px; text-shadow: var(--text-shadow); }
+
+        /* Estilo Input Key */
+        .key-input {
+            width: 80%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #fff;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 20px;
+            outline: none;
+        }
+        .key-input::placeholder { color: #eee; }
+
+        /* Checkboxes */
+        .checkbox-group { text-align: left; margin-left: 20px; margin-bottom: 15px; }
+        .option { display: flex; align-items: center; margin-bottom: 10px; font-weight: bold; text-shadow: var(--text-shadow); }
+        input[type="checkbox"] { appearance: none; width: 20px; height: 20px; background: white; border-radius: 5px; margin-right: 12px; cursor: pointer; position: relative; }
+        input[type="checkbox"]:checked::before { content: '✔'; position: absolute; color: #2b61ca; font-size: 15px; left: 3px; top: -2px; }
+
+        /* Sliders */
+        .slider-group { text-align: left; padding: 0 10px; margin-bottom: 12px; }
+        .label-range { font-size: 14px; font-weight: bold; display: block; margin-bottom: 5px; text-shadow: var(--text-shadow); }
+        input[type="range"] { width: 100%; height: 6px; border-radius: 5px; background: white; outline: none; appearance: none; }
+        input[type="range"]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; background: white; border-radius: 50%; cursor: pointer; }
+
+        /* Select */
+        .select-style {
+            width: 100%;
+            padding: 10px;
+            border-radius: 12px;
+            border: none;
+            background-color: #7cecf4;
+            font-weight: bold;
+            margin: 15px 0;
+            cursor: pointer;
+        }
+
+        /* Botões */
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 30px;
+            border: none;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        .btn-green { background-color: var(--button-green); color: white; }
+        .btn-white { background-color: white; color: #2b61ca; }
+        .btn-wa { background-color: #25D366; color: white; }
+        .btn-ds { background-color: #5865F2; color: white; }
+
+    </style>
+</head>
+<body>
+
+<div id="login-screen" class="panel screen active">
+    <h1>ÁREA DE ACESSO</h1>
+    <p style="text-shadow: var(--text-shadow); font-weight: bold;">INSIRA SUA KEY</p>
+    <input type="text" id="input-key" class="key-input" placeholder="Digite aqui...">
+    <button class="btn btn-green" onclick="verificarKey()">ENTRAR NO PAINEL</button>
+    <p id="error-msg" style="color: #ff4d4d; font-weight: bold; display: none;">Key Incorreta!</p>
+</div>
+
+<div id="main-screen" class="panel screen">
+    <h1>MENOR SENSI V4</h1>
+    <div class="checkbox-group">
+        <label class="option"><input type="checkbox"> Aimlock 95%</label>
+        <label class="option"><input type="checkbox"> Aimbot 2x</label>
+        <label class="option"><input type="checkbox"> Bypass System</label>
+        <label class="option"><input type="checkbox"> No Recoil</label>
+        <label class="option"><input type="checkbox"> No Scope</label>
+    </div>
+
+    <div class="slider-group">
+        <span class="label-range">FOV: <span id="fov-val">1</span></span>
+        <input type="range" min="1" max="360" value="1" oninput="document.getElementById('fov-val').innerText = this.value">
+    </div>
+
+    <div class="slider-group">
+        <span class="label-range">TRICK HEAD: <span id="th-val">1</span></span>
+        <input type="range" min="1" max="135" value="1" oninput="document.getElementById('th-val').innerText = this.value">
+    </div>
+
+    <select class="select-style">
+        <option>Auxílio Head</option>
+        <option>Auxílio Sensi</option>
+        <option>Auxílio Total</option>
+    </select>
+
+    <button class="btn btn-green" onclick="abrirFF()">Injetar & Abrir FF</button>
+    <button class="btn btn-white" onclick="mudarTela('support-screen')">Suporte / Contatos</button>
+</div>
+
+<div id="support-screen" class="panel screen">
+    <h1>SUPORTE</h1>
+    <div style="margin-top: 30px;">
+        <button class="btn btn-wa" onclick="window.open('https://wa.me/')">WhatsApp</button>
+        <button class="btn btn-ds" onclick="window.open('https://discord.com/')">Discord</button>
+        <button class="btn btn-white" onclick="mudarTela('main-screen')" style="margin-top: 20px;">Voltar</button>
+    </div>
+</div>
+
+<script>
+    const KEY_CORRETA = "menorlk";
+    let ffAbertoOnce = false;
+
+    function verificarKey() {
+        const input = document.getElementById('input-key').value;
+        const erro = document.getElementById('error-msg');
+        
+        if (input === KEY_CORRETA) {
+            mudarTela('main-screen');
+        } else {
+            erro.style.display = 'block';
+            setTimeout(() => { erro.style.display = 'none'; }, 2000);
+        }
+    }
+
+    function abrirFF() {
+        if (!ffAbertoOnce) {
+            window.open('freefire://', '_blank');
+            ffAbertoOnce = false;
+            alert("Site aberto! Agora volte e clique novamente para abrir o FF Normal.");
+        } else {
+            alert("Injetando auxílio... Abrindo Free Fire!");
+        }
+    }
+
+    function mudarTela(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+</script>
+
+</body>
+</html>
